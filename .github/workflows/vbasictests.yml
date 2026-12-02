@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - development
 
 jobs:
   practice-ci-tests:
@@ -23,4 +24,4 @@ jobs:
         run: ./validate-user.sh Cathal 12345678901 | grep -q FAIL
 
       - name: Test invalid name
-        run: ./validate-user.sh Chrisstoperss 123456789 | grep -q FAIL
+        run: ./validate-user.sh Chrisstopersssss 123456789 | grep -q FAIL
