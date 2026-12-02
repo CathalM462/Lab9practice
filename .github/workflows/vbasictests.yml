@@ -1,0 +1,26 @@
+name: Practice CI Tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  practice-ci-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Make script executable
+        run: chmod +x validate-user.sh
+
+      - name: Test valid data
+        run: ./ validate-user.sh Cathal 123456789 | grep -p PASS
+
+      - name: Test invalid number
+        run: ./validate-user.sh Cathal 12345678901 | grep -p FAIL
+
+      - name: Test invalid name
+        run: ./validate-user.sh Christoperss 123456789 | grep -p FAIL
