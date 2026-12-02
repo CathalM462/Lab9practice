@@ -17,10 +17,10 @@ jobs:
         run: chmod +x validate-user.sh
 
       - name: Test valid data
-        run: ./ validate-user.sh Cathal 123456789 | grep -p PASS
+        run: ./validate-user.sh Cathal 123456789 | grep -q PASS
 
       - name: Test invalid number
-        run: ./validate-user.sh Cathal 12345678901 | grep -p FAIL
+        run: ./validate-user.sh Cathal 12345678901 | grep -q FAIL
 
       - name: Test invalid name
-        run: ./validate-user.sh Chrisstoperss 123456789 | grep -p FAIL
+        run: ./validate-user.sh Chrisstoperss 123456789 | grep -q FAIL
