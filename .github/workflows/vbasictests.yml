@@ -23,4 +23,4 @@ jobs:
         run: ./validate-user.sh Cathal 12345678901 | grep -p FAIL
 
       - name: Test invalid name
-        run: ./validate-user.sh Christoperss 123456789 | grep -p FAIL
+        run: ./validate-user.sh Chrisstoperss 123456789 | grep -p FAIL
